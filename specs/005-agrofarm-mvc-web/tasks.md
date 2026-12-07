@@ -16,9 +16,9 @@
 
 **Мета**: підготувати залежності та структуру вебзастосунку
 
-- [ ] T001 Додати production-залежності Javalin 6, Jackson Databind і SLF4J Simple до `pom.xml`
-- [ ] T002 Налаштувати Javalin виконання через наявний exec Maven plugin у `pom.xml`
-- [ ] T003 [P] Створити каталоги MVC-пакетів і статичних ресурсів у `src/main/java/agrofarm/controller/`, `src/main/java/agrofarm/view/`, `src/main/java/agrofarm/infrastructure/` та `src/main/resources/public/`
+- [X] T001 Додати production-залежності Javalin 6, Jackson Databind і SLF4J Simple до `pom.xml`
+- [X] T002 Налаштувати Javalin виконання через наявний exec Maven plugin у `pom.xml`
+- [X] T003 [P] Створити каталоги MVC-пакетів і статичних ресурсів у `src/main/java/agrofarm/controller/`, `src/main/java/agrofarm/view/`, `src/main/java/agrofarm/infrastructure/` та `src/main/resources/public/`
 
 ## Фаза 2: Базові компоненти (блокувальні передумови)
 
@@ -26,14 +26,14 @@
 
 **⚠️ Критично**: жодна користувацька історія не може стартувати до завершення цієї фази
 
-- [ ] T004 Розширити контракт `TechOperationStore` операціями читання із можливістю відмови, додавання, оновлення і видалення у `src/main/java/agrofarm/TechOperationStore.java`
-- [ ] T005 Реалізувати атомарне додавання, оновлення типу та видалення записів у `src/main/java/agrofarm/persistence/SQLiteTechOperationStore.java`, зберігши SQL лише в цьому класі
-- [ ] T006 Додати до `src/main/java/agrofarm/Field.java` CRUD-методи моделі з узгодженням внутрішньої колекції лише після успішного запису до сховища
-- [ ] T007 Додати змінюваний тип операції та незмінні `operationId`, `status` і власника в `src/main/java/agrofarm/TechOperation.java`
-- [ ] T008 Створити незалежний від HTTP результат операції моделі в `src/main/java/agrofarm/OperationResult.java`
-- [ ] T009 Створити інтерфейс вебсервера без типів Javalin у `src/main/java/agrofarm/infrastructure/AgrofarmWebServer.java`
-- [ ] T010 [P] Додати зв’язування інтерфейсу вебсервера з реалізацією у `src/main/java/agrofarm/infrastructure/AgrofarmWebModule.java`
-- [ ] T011 [P] Зберегти початковий агрегат `F-01`, назва `Північне поле` через існуючий модуль у `src/main/java/agrofarm/config/FieldIdentityModule.java`
+- [X] T004 Розширити контракт `TechOperationStore` операціями читання із можливістю відмови, додавання, оновлення і видалення у `src/main/java/agrofarm/TechOperationStore.java`
+- [X] T005 Реалізувати атомарне додавання, оновлення типу та видалення записів у `src/main/java/agrofarm/persistence/SQLiteTechOperationStore.java`, зберігши SQL лише в цьому класі
+- [X] T006 Додати до `src/main/java/agrofarm/Field.java` CRUD-методи моделі з узгодженням внутрішньої колекції лише після успішного запису до сховища
+- [X] T007 Додати змінюваний тип операції та незмінні `operationId`, `status` і власника в `src/main/java/agrofarm/TechOperation.java`
+- [X] T008 Створити незалежний від HTTP результат операції моделі в `src/main/java/agrofarm/OperationResult.java`
+- [X] T009 Створити інтерфейс вебсервера без типів Javalin у `src/main/java/agrofarm/infrastructure/AgrofarmWebServer.java`
+- [X] T010 [P] Додати зв’язування інтерфейсу вебсервера з реалізацією у `src/main/java/agrofarm/infrastructure/AgrofarmWebModule.java`
+- [X] T011 [P] Зберегти початковий агрегат `F-01`, назва `Північне поле` через існуючий модуль у `src/main/java/agrofarm/config/FieldIdentityModule.java`
 
 **Контрольна точка**: базові моделі, зберігання та зв’язування готові для реалізації історій користувача
 
@@ -43,13 +43,13 @@
 
 **Незалежна перевірка**: запустити застосунок, відкрити сторінку та порівняти чотири поля таблиці зі сховищем; перевірити порожню базу.
 
-- [ ] T012 [P] [US1] Реалізувати обробку читання та результат успіху в `src/main/java/agrofarm/controller/AgrofarmController.java`
-- [ ] T013 [P] [US1] Створити незалежний від Javalin вигляд відповіді зі статусами та JSON-даними у `src/main/java/agrofarm/view/AgrofarmWebView.java`
-- [ ] T014 [US1] Реалізувати маршрут `GET /api/agrofarm` та серіалізацію масиву записів у `src/main/java/agrofarm/infrastructure/JavalinAgrofarmWebServer.java`
-- [ ] T015 [P] [US1] Створити статичну таблицю для `operationId`, `operationType`, `status`, `fieldId` у `src/main/resources/public/index.html`
-- [ ] T016 [P] [US1] Реалізувати завантаження і показання записів через `GET /api/agrofarm` у `src/main/resources/public/script.js`
-- [ ] T017 [P] [US1] Додати адаптивне горизонтальне прокручування таблиці у `src/main/resources/public/style.css`
-- [ ] T018 [US1] Забезпечити порожній стан і відмову SQLite 503 з `message`, не підміняючи помилку порожнім масивом, у `src/main/resources/public/script.js`
+- [X] T012 [P] [US1] Реалізувати обробку читання та результат успіху в `src/main/java/agrofarm/controller/AgrofarmController.java`
+- [X] T013 [P] [US1] Створити незалежний від Javalin вигляд відповіді зі статусами та JSON-даними у `src/main/java/agrofarm/view/AgrofarmWebView.java`
+- [X] T014 [US1] Реалізувати маршрут `GET /api/agrofarm` та серіалізацію масиву записів у `src/main/java/agrofarm/infrastructure/JavalinAgrofarmWebServer.java`
+- [X] T015 [P] [US1] Створити статичну таблицю для `operationId`, `operationType`, `status`, `fieldId` у `src/main/resources/public/index.html`
+- [X] T016 [P] [US1] Реалізувати завантаження і показання записів через `GET /api/agrofarm` у `src/main/resources/public/script.js`
+- [X] T017 [P] [US1] Додати адаптивне горизонтальне прокручування таблиці у `src/main/resources/public/style.css`
+- [X] T018 [US1] Забезпечити порожній стан і відмову SQLite 503 з `message`, не підміняючи помилку порожнім масивом, у `src/main/resources/public/script.js`
 
 **Контрольна точка**: історія US1 повністю функціональна й перевіряється самостійно
 
@@ -59,13 +59,13 @@
 
 **Незалежна перевірка**: через сторінку створити унікальний запис, перевірити `F-01` і `NOT_PLANNED`, змінити тип і перевірити незмінні поля після перезапуску.
 
-- [ ] T019 [US2] Додати створення та виправлення операції в моделі `Field` у `src/main/java/agrofarm/Field.java`
-- [ ] T020 [US2] Реалізувати порожні значення, дублікати й незмінний ідентифікатор у моделі з українськими результатами у `src/main/java/agrofarm/Field.java`
-- [ ] T021 [US2] Додати маршрути `POST /api/agrofarm` і `PUT /api/agrofarm/{id}` у `src/main/java/agrofarm/infrastructure/JavalinAgrofarmWebServer.java`
-- [ ] T022 [US2] Перетворити вхідні POST/PUT у об’єкт `TechOperation` і передати у вигляд у `src/main/java/agrofarm/controller/AgrofarmController.java`
-- [ ] T023 [US2] Додати форму створення та виправлення з локатором дії й місцем для повідомлення у `src/main/resources/public/index.html`
-- [ ] T024 [US2] Додати виклики POST і PUT та повторне читання після успіху у `src/main/resources/public/script.js`
-- [ ] T025 [US2] Повернути коди `201`, `200`, `400`, `409` і `503` через `AgrofarmWebView` у `src/main/java/agrofarm/view/AgrofarmWebView.java`
+- [X] T019 [US2] Додати створення та виправлення операції в моделі `Field` у `src/main/java/agrofarm/Field.java`
+- [X] T020 [US2] Реалізувати порожні значення, дублікати й незмінний ідентифікатор у моделі з українськими результатами у `src/main/java/agrofarm/Field.java`
+- [X] T021 [US2] Додати маршрути `POST /api/agrofarm` і `PUT /api/agrofarm/{id}` у `src/main/java/agrofarm/infrastructure/JavalinAgrofarmWebServer.java`
+- [X] T022 [US2] Перетворити вхідні POST/PUT у об’єкт `TechOperation` і передати у вигляд у `src/main/java/agrofarm/controller/AgrofarmController.java`
+- [X] T023 [US2] Додати форму створення та виправлення з локатором дії й місцем для повідомлення у `src/main/resources/public/index.html`
+- [X] T024 [US2] Додати виклики POST і PUT та повторне читання після успіху у `src/main/resources/public/script.js`
+- [X] T025 [US2] Повернути коди `201`, `200`, `400`, `409` і `503` через `AgrofarmWebView` у `src/main/java/agrofarm/view/AgrofarmWebView.java`
 
 **Контрольна точка**: історії US1 і US2 працюють разом і перевіряються незалежно
 
@@ -75,12 +75,12 @@
 
 **Незалежна перевірка**: видалити запис і повторно прочитати список; повторити DELETE і переконатися у відповіді «Технічну операцію не знайдено».
 
-- [ ] T026 [US3] Додати видалення наявної операції з перевіркою належності `F-01` у `src/main/java/agrofarm/Field.java`
-- [ ] T027 [US3] Реалізувати маршрут `DELETE /api/agrofarm/{id}` у `src/main/java/agrofarm/infrastructure/JavalinAgrofarmWebServer.java`
-- [ ] T028 [US3] Обробити успіх видалення та відсутній запис у `src/main/java/agrofarm/controller/AgrofarmController.java`
-- [ ] T029 [US3] Додати кнопку «Видалити» в кожному рядку та повторне читання після видалення у `src/main/resources/public/script.js`
-- [ ] T030 [US3] Візуально відрізнити дію видалення від змін у `src/main/resources/public/style.css`
-- [ ] T031 [US3] Додати окреме оформлення повідомлень успіху і відмови у `src/main/resources/public/style.css`
+- [X] T026 [US3] Додати видалення наявної операції з перевіркою належності `F-01` у `src/main/java/agrofarm/Field.java`
+- [X] T027 [US3] Реалізувати маршрут `DELETE /api/agrofarm/{id}` у `src/main/java/agrofarm/infrastructure/JavalinAgrofarmWebServer.java`
+- [X] T028 [US3] Обробити успіх видалення та відсутній запис у `src/main/java/agrofarm/controller/AgrofarmController.java`
+- [X] T029 [US3] Додати кнопку «Видалити» в кожному рядку та повторне читання після видалення у `src/main/resources/public/script.js`
+- [X] T030 [US3] Візуально відрізнити дію видалення від змін у `src/main/resources/public/style.css`
+- [X] T031 [US3] Додати окреме оформлення повідомлень успіху і відмови у `src/main/resources/public/style.css`
 
 **Контрольна точка**: усі три користувацькі історії можна перевіряти незалежно
 
@@ -88,28 +88,28 @@
 
 **Мета**: повністю замінити консольний сценарій і статичний звіт інтегрованим локальним запуском
 
-- [ ] T032 Замінити консольну й статичну поведінку `DemoMain` створенням Guice-контексту і одразу запуском сервера у `src/main/java/agrofarm/DemoMain.java`
-- [ ] T033 Видалити консольні сценарії вводу/зміни даних і виклик статичного звіту з `src/main/java/agrofarm/DemoMain.java`
-- [ ] T034 Видалити/не включати виклик `HtmlReportGenerator` до потоку запуску у `src/main/java/agrofarm/report/HtmlReportGenerator.java` та `pom.xml`
-- [ ] T035 Додати зв’язування сервера до Guice разом із наявним зв’язуванням сховища у `src/main/java/agrofarm/infrastructure/AgrofarmWebModule.java`
-- [ ] T036 Оновити мінімалістичний «чорно-білий з одним акцентним кольором» стиль і контрастність WCAG 2.1 AA у `src/main/resources/public/style.css`
-- [ ] T037 Оновити UML-клас у `docs/class.mmd` блоками `namespace model`, `view`, `controller`, `infrastructure`
-- [ ] T038 Оновити UML-послідовність читання й змін у `docs/sequence.mmd` блоками `box` для тих самих учасників
-- [ ] T039 Оновити компонентну діаграму з користувачем, вебсервером і SQLite у `docs/component.puml`
-- [ ] T040 Оновити український `README.md` описом MVC, командами Maven, адресою порталу, API-маршрутами, перевірками та стилем
-- [ ] T041 Перевірити та зберегти фінальний узгоджений український промпт із назвами класів і правил у `specs/005-agrofarm-mvc-web/specify-prompt.md`
+- [X] T032 Замінити консольну й статичну поведінку `DemoMain` створенням Guice-контексту і одразу запуском сервера у `src/main/java/agrofarm/DemoMain.java`
+- [X] T033 Видалити консольні сценарії вводу/зміни даних і виклик статичного звіту з `src/main/java/agrofarm/DemoMain.java`
+- [X] T034 Видалити/не включати виклик `HtmlReportGenerator` до потоку запуску у `src/main/java/agrofarm/report/HtmlReportGenerator.java` та `pom.xml`
+- [X] T035 Додати зв’язування сервера до Guice разом із наявним зв’язуванням сховища у `src/main/java/agrofarm/infrastructure/AgrofarmWebModule.java`
+- [X] T036 Оновити мінімалістичний «чорно-білий з одним акцентним кольором» стиль і контрастність WCAG 2.1 AA у `src/main/resources/public/style.css`
+- [X] T037 Оновити UML-клас у `docs/class.mmd` блоками `namespace model`, `view`, `controller`, `infrastructure`
+- [X] T038 Оновити UML-послідовність читання й змін у `docs/sequence.mmd` блоками `box` для тих самих учасників
+- [X] T039 Оновити компонентну діаграму з користувачем, вебсервером і SQLite у `docs/component.puml`
+- [X] T040 Оновити український `README.md` описом MVC, командами Maven, адресою порталу, API-маршрутами, перевірками та стилем
+- [X] T041 Перевірити та зберегти фінальний узгоджений український промпт із назвами класів і правил у `specs/005-agrofarm-mvc-web/specify-prompt.md`
 
 ## Фаза 7: Полірування та наскрізні перевірки
 
 **Мета**: перевірити збірку, локальний запуск, безпеку тексту та фінальну узгодженість
 
-- [ ] T042 [P] Додати модульні перевірки CRUD-моделі і правил у `src/test/java/agrofarm/controller/AgrofarmControllerTest.java`
-- [ ] T043 [P] Додати перевірки SQLite-додавання, оновлення та видалення у `src/test/java/agrofarm/persistence/SQLiteTechOperationStoreTest.java`
-- [ ] T044 [P] Додати інтеграційні перевірки HTTP-маршрутів і статичних ресурсів у `src/test/java/agrofarm/infrastructure/JavalinAgrofarmWebServerTest.java`
-- [ ] T045 Перевірити уразливе текстове значення як текст через `textContent`, а не HTML, у `src/main/resources/public/script.js`
-- [ ] T046 Виконати `mvn test` і усунути помилки збірки або перевірок
-- [ ] T047 Виконати перевірку локального запуску й API за сценарієм `specs/005-agrofarm-mvc-web/quickstart.md`
-- [ ] T048 Перевірити узгодженість специфікації, контракту, README і UML-документів із `FR-001`–`FR-025`
+- [X] T042 [P] Додати модульні перевірки CRUD-моделі і правил у `src/test/java/agrofarm/controller/AgrofarmControllerTest.java`
+- [X] T043 [P] Додати перевірки SQLite-додавання, оновлення та видалення у `src/test/java/agrofarm/persistence/SQLiteTechOperationStoreTest.java`
+- [X] T044 [P] Додати інтеграційні перевірки HTTP-маршрутів і статичних ресурсів у `src/test/java/agrofarm/infrastructure/JavalinAgrofarmWebServerTest.java`
+- [X] T045 Перевірити уразливе текстове значення як текст через `textContent`, а не HTML, у `src/main/resources/public/script.js`
+- [X] T046 Виконати `mvn test` і усунути помилки збірки або перевірок
+- [X] T047 Виконати перевірку локального запуску й API за сценарієм `specs/005-agrofarm-mvc-web/quickstart.md`
+- [X] T048 Перевірити узгодженість специфікації, контракту, README і UML-документів із `FR-001`–`FR-025`
 
 ---
 

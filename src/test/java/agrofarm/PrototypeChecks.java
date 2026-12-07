@@ -111,6 +111,21 @@ class PrototypeChecks {
             public List<OperationRecord> findAll() {
                 return List.of();
             }
+
+            @Override
+            public boolean add(OperationRecord record) {
+                return true;
+            }
+
+            @Override
+            public boolean updateType(String operationId, String operationType) {
+                return true;
+            }
+
+            @Override
+            public boolean delete(String operationId) {
+                return true;
+            }
         });
     }
 }

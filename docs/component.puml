@@ -1,0 +1,55 @@
+@startuml
+allowmixing
+left to right direction
+
+actor "Користувач" as User
+
+package "view" {
+  artifact "index.html\nscript.js\nstyle.css" as WebPage
+  class AgrofarmWebView
+  class WebResponse
+}
+
+package "controller" {
+  class AgrofarmController
+}
+
+package "model" {
+  class Field
+  class TechOperation
+  class OperationRecord
+  class OperationResult
+  interface TechOperationStore
+}
+
+package "infrastructure" {
+  interface AgrofarmWebServer
+  node "Локальний вебсервер\nJavalinAgrofarmWebServer" as WebServer {
+    component "JavalinAgrofarmWebServer\n(Javalin + Jackson)" as JavalinAdapter
+  }
+  class SQLiteTechOperationStore
+  class AgrofarmWebModule
+  class DatabaseModule
+  class FieldIdentityModule
+}
+
+database "SQLite\ntech_operations" as Database
+
+User --> WebPage : користується
+WebPage --> WebServer : HTTP / JSON
+JavalinAdapter ..|> AgrofarmWebServer
+WebServer --> AgrofarmController : маршрути й запити
+AgrofarmController --> Field : викликає модель
+AgrofarmController --> AgrofarmWebView : передає результат
+AgrofarmWebView --> WebResponse : готує статус і тіло
+Field *-- TechOperation : композиція
+Field --> TechOperationStore : залежить від
+TechOperationStore <|.. SQLiteTechOperationStore
+SQLiteTechOperationStore --> Database : SQL
+AgrofarmWebModule ..> AgrofarmWebServer : зв'язує сервер
+DatabaseModule ..> TechOperationStore : зв'язує сховище
+FieldIdentityModule ..> Field : налаштовує F-01
+Field ..> OperationRecord
+Field ..> OperationResult
+
+@enduml

@@ -60,6 +60,43 @@ public class SQLiteTechOperationStore implements TechOperationStore {
         return List.copyOf(records);
     }
 
+    @Override
+    public boolean add(OperationRecord record) throws SQLException {
+        String sql = """
+                INSERT INTO tech_operations (operation_id, operation_type, status, field_id)
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(operation_id) DO NOTHING
+                """;
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, record.operationId());
+            statement.setString(2, record.operationType());
+            statement.setString(3, record.status());
+            statement.setString(4, record.fieldId());
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    @Override
+    public boolean updateType(String operationId, String operationType) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                UPDATE tech_operations SET operation_type = ?
+                WHERE operation_id = ?
+                """)) {
+            statement.setString(1, operationType);
+            statement.setString(2, operationId);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
+    @Override
+    public boolean delete(String operationId) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(
+                "DELETE FROM tech_operations WHERE operation_id = ?")) {
+            statement.setString(1, operationId);
+            return statement.executeUpdate() == 1;
+        }
+    }
+
     private void createSchema() throws SQLException {
         try (Statement statement = connection.createStatement()) {
             statement.execute("""

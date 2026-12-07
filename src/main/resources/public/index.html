@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Технічні операції — AgroFarm</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">АГРОПІДПРИЄМСТВО · F-01</p>
+      <h1>Технічні операції</h1>
+      <p>Північне поле</p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Додати операцію</h2>
+      <form id="operation-form">
+        <label for="operation-id">Ідентифікатор</label>
+        <input id="operation-id" name="operationId" type="text" autocomplete="off">
+        <label for="operation-type">Тип операції</label>
+        <input id="operation-type" name="operationType" type="text" autocomplete="off">
+        <div class="form-actions">
+          <button id="submit-button" type="submit">Додати</button>
+          <button id="cancel-button" class="secondary" type="button" hidden>Скасувати зміни</button>
+        </div>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="list-title">Список операцій</h2>
+          <p>Дані зберігаються у локальній базі SQLite.</p>
+        </div>
+        <button id="refresh-button" class="secondary" type="button">Оновити список</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Ідентифікатор</th>
+              <th scope="col">Тип операції</th>
+              <th scope="col">Стан</th>
+              <th scope="col">Поле</th>
+              <th scope="col"><span class="visually-hidden">Дії</span></th>
+            </tr>
+          </thead>
+          <tbody id="operations-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

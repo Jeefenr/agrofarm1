@@ -79,6 +79,24 @@ class SQLiteTechOperationStoreTest {
         }
     }
 
+    @Test
+    void crudOperationsDoNotUpsertAndOnlyChangeRequestedType() throws SQLException {
+        try (Connection connection = open(temporaryDirectory.resolve("crud.db"))) {
+            SQLiteTechOperationStore store = new SQLiteTechOperationStore(connection);
+            OperationRecord original = new OperationRecord("OP-1", "оранка", "PLANNED", "F-01");
+
+            assertTrue(store.add(original));
+            assertTrue(!store.add(new OperationRecord("OP-1", "сівба", "NOT_PLANNED", "F-02")));
+            assertTrue(store.updateType("OP-1", "культивація"));
+            assertTrue(!store.updateType("missing", "культивація"));
+            assertEquals(List.of(new OperationRecord("OP-1", "культивація", "PLANNED", "F-01")),
+                    store.findAll());
+            assertTrue(store.delete("OP-1"));
+            assertTrue(!store.delete("OP-1"));
+            assertEquals(List.of(), store.findAll());
+        }
+    }
+
     private Connection open(Path database) throws SQLException {
         return DriverManager.getConnection("jdbc:sqlite:" + database);
     }

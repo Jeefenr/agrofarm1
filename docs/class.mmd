@@ -1,199 +1,110 @@
 classDiagram
-    class FarmParticipant {
-        <<abstract>>
-        -String participantId
-        -String name
-        +FarmParticipant(String participantId, String name)
-        +String getName()
-        +final String getParticipantId()
-        +abstract void selectSeason(String season)
+    namespace model {
+        class Field {
+            -String fieldId
+            -String name
+            -TechOperationStore operationStore
+            -List~TechOperation~ operations
+            +OperationResult readOperations()
+            +OperationResult createOperation(TechOperation operation)
+            +OperationResult updateOperation(String operationId, TechOperation operation)
+            +OperationResult deleteOperation(String operationId)
+        }
+        class TechOperation {
+            -String operationId
+            -String operationType
+            -String status
+            -Field owner
+            +String getOperationId()
+            +String getOperationType()
+            +String getStatus()
+            ~void changeType(String operationType)
+        }
+        class OperationRecord {
+            <<record>>
+            +String operationId
+            +String operationType
+            +String status
+            +String fieldId
+        }
+        class OperationResult {
+            <<record>>
+            +boolean success
+            +Failure failure
+            +String message
+            +List~OperationRecord~ operations
+        }
+        class TechOperationStore {
+            <<interface>>
+            +void save(OperationRecord record)
+            +List~OperationRecord~ findAll()
+            +boolean add(OperationRecord record)
+            +boolean updateType(String operationId, String operationType)
+            +boolean delete(String operationId)
+        }
     }
 
-    class IWorkPlan {
-        <<interface>>
-        +void selectSeason(String season)
+    namespace view {
+        class AgrofarmWebView {
+            +WebResponse read(OperationResult result)
+            +WebResponse created(OperationResult result)
+            +WebResponse updated(OperationResult result)
+            +WebResponse deleted(OperationResult result)
+        }
+        class WebResponse {
+            <<record>>
+            +int statusCode
+            +Object body
+        }
+        class WebPage {
+            <<static HTML, CSS, JavaScript>>
+        }
     }
 
-    class Agronomist {
-        -String activeSeason
-        +Agronomist(String participantId, String name)
-        +void selectSeason(String season)
-        +void planCropRotation(Field field, String season, String crop)
-        +String requestYieldAnalysis(CropYieldAnalysis analysis, String season, List~Field~ fields)
+    namespace controller {
+        class AgrofarmController {
+            -Field field
+            -AgrofarmWebView view
+            +WebResponse readOperations()
+            +WebResponse createOperation(String operationId, String operationType)
+            +WebResponse updateOperation(String pathId, String operationId, String operationType)
+            +WebResponse deleteOperation(String operationId)
+        }
     }
 
-    class Operator {
-        -String activeSeason
-        -WeatherService weatherService
-        +Operator(String participantId, String name, WeatherService weatherService)
-        +void selectSeason(String season)
-        +FieldWork planFieldWork(Field field, String season, TechOperation operation)
-        +void recordFieldWork(FieldWork work)
+    namespace infrastructure {
+        class AgrofarmWebServer {
+            <<interface>>
+            +void start(AgrofarmController controller, int port)
+            +void stop()
+        }
+        class JavalinAgrofarmWebServer {
+            -ObjectMapper objectMapper
+            -Javalin app
+        }
+        class SQLiteTechOperationStore {
+            -Connection connection
+            +boolean add(OperationRecord record)
+            +List~OperationRecord~ findAll()
+            +boolean updateType(String operationId, String operationType)
+            +boolean delete(String operationId)
+        }
+        class AgrofarmWebModule
+        class DatabaseModule
+        class FieldIdentityModule
     }
 
-    class Storekeeper {
-        -String activeSeason
-        +Storekeeper(String participantId, String name)
-        +void selectSeason(String season)
-        +boolean recordHarvest(Field field, String season, String receiptId, double quantity)
-    }
-
-    class Field {
-        -String fieldId
-        -String name
-        -TechOperationStore operationStore
-        -Map~String, String~ cropBySeason
-        -List~TechOperation~ operations
-        -Map~String, Double~ harvestBySeason
-        -Set~String~ recordedReceiptIds
-        -Set~String~ recordedHarvestKeys
-        +Field(String fieldId, String name, TechOperationStore operationStore)
-        +void assignCropPlan(String season, String crop)
-        +void addOperation(TechOperation operation)
-        +boolean recordHarvest(String receiptId, String season, double quantity)
-        +boolean recordHarvest(String receiptId, String season, double quantity, String sourceNote)
-        +Optional~String~ validateHarvest(String receiptId, String season, double quantity)
-        +OptionalDouble getHarvestForSeason(String season)
-        +boolean hasHarvestForSeason(String season)
-        +String getFieldId()
-        +String getName()
-        +boolean hasOperation(TechOperation operation)
-        +void saveOperation(TechOperation operation)
-    }
-
-    class FieldWork {
-        -Field field
-        -String season
-        -TechOperation operation
-        -WeatherService weatherService
-        -FieldWorkStatus status
-        +FieldWork(Field field, String season, TechOperation operation, WeatherService weatherService)
-        +boolean complete()
-        +FieldWorkStatus getStatus()
-    }
-
-    class FieldWorkStatus {
-        <<enumeration>>
-        PLANNED
-        COMPLETED
-    }
-
-    class CropYieldAnalysis {
-        +CropYieldAnalysis()
-        +boolean hasDataForSeason(String season, List~Field~ fields)
-        +String analyzeSeason(String season, List~Field~ fields)
-    }
-
-    class WeatherService {
-        -boolean forecastAvailable
-        +WeatherService(boolean forecastAvailable)
-        +Optional~String~ getModeledContext(String fieldId, String season)
-    }
-
-    class TechOperation {
-        -String operationId
-        -String operationType
-        -String status
-        -Field owner
-        +TechOperation(String operationType)
-        +TechOperation(String operationId, String operationType)
-        +void plan()
-        +String getOperationId()
-        +String getOperationType()
-        +String getStatus()
-        ~void assignTo(Field field)
-        ~boolean belongsTo(Field field)
-    }
-
-    class DemoMain {
-        -DemoMain()
-        +main(String[] args) void$
-    }
-
-    class OperationRecord {
-        <<record>>
-        +String operationId
-        +String operationType
-        +String status
-        +String fieldId
-    }
-
-    class TechOperationStore {
-        <<interface>>
-        +void save(OperationRecord record) throws SQLException
-        +List~OperationRecord~ findAll() throws SQLException
-    }
-
-    class SQLiteTechOperationStore {
-        -Connection connection
-        +SQLiteTechOperationStore(Connection connection) throws SQLException
-        +void save(OperationRecord record) throws SQLException
-        +List~OperationRecord~ findAll() throws SQLException
-    }
-
-    class DatabaseModule {
-        #configure()
-        ~Connection provideConnection() throws SQLException
-    }
-
-    class FieldIdentityModule {
-        -String fieldId
-        -String fieldName
-        +FieldIdentityModule(String fieldId, String fieldName)
-    }
-
-    class HtmlReportGenerator {
-        +void generate(Path reportPath, List~OperationRecord~ records, List~String~ saveErrors)
-    }
-
-    class AbstractModule {
-        <<external>>
-    }
-
-    class Connection {
-        <<interface>>
-    }
-
-    FarmParticipant <|-- Agronomist
-    FarmParticipant <|-- Operator
-    FarmParticipant <|-- Storekeeper
-    Agronomist ..|> IWorkPlan
-    Operator ..|> IWorkPlan
-    Storekeeper ..|> IWorkPlan
-    Field "1" *-- "0..*" TechOperation : володіє
-    Field --> TechOperationStore : конструкторна залежність
-    Field ..> OperationRecord : формує для збереження
+    Field *-- TechOperation : володіє
+    Field --> TechOperationStore : залежить від
+    Field ..> OperationRecord : читає та зберігає
+    Field ..> OperationResult : повертає
     TechOperationStore <|.. SQLiteTechOperationStore
-    AbstractModule <|-- DatabaseModule
-    AbstractModule <|-- FieldIdentityModule
-    DatabaseModule ..> TechOperationStore : зв'язує з реалізацією
-    DatabaseModule ..> Connection : надає спільне JDBC-з'єднання
-    FieldIdentityModule ..> Field : надає ID і назву дочірньому Injector
-    SQLiteTechOperationStore ..> OperationRecord : читає та зберігає
-    HtmlReportGenerator ..> OperationRecord : формує HTML
-    FieldWork --> Field : для поля
-    FieldWork --> TechOperation : виконує операцію
-    FieldWork ..> WeatherService : залежність через конструктор
-    FieldWork --> FieldWorkStatus : має стан
-    Operator --> WeatherService : передає залежність
-    Storekeeper --> Field : обліковує надходження
-    Agronomist --> Field : планує культуру
-    Agronomist --> CropYieldAnalysis : запитує аналіз
-    CropYieldAnalysis --> Field : читає дані сезону
-    DemoMain ..> Field : отримує через injector.getInstance(...)
-    DemoMain ..> DatabaseModule : створює кореневий Injector
-    DemoMain ..> FieldIdentityModule : створює дочірні Injector
-    DemoMain ..> HtmlReportGenerator : формує статичний звіт
-    DemoMain ..> TechOperation : створює та призначає операції
-    DemoMain ..> Agronomist : створює та запускає
-    DemoMain ..> Operator : створює та запускає
-    DemoMain ..> Storekeeper : створює та запускає
-    DemoMain ..> WeatherService : передає залежність Operator
-    DemoMain ..> CropYieldAnalysis : створює для запиту аналізу
-
-    note for FarmParticipant "getParticipantId() є final."
-    note for DemoMain "Композиційний корінь: створює демонстраційні об'єкти й послідовно викликає чотири етапи сценарію; main є static, клас не є предметною сутністю та не має CRC-картки."
-    note for Agronomist "selectSeason(String) перевизначає абстрактну операцію."
-    note for Field "recordHarvest має перевантаження для надходження з приміткою. validateHarvest повертає причину відмови без зміни даних. Ключ дубліката визначається полем, сезоном і кількістю, а не receiptId чи sourceNote. Обидва варіанти recordHarvest перевіряють і реєструють цей ключ; повтор повертає false без зміни harvestBySeason. recordedReceiptIds додатково відхиляє повторний receiptId. addOperation закріплює операцію за одним полем, а hasOperation перевіряє належність операції."
-    note for FieldWorkStatus "PLANNED = ЗАПЛАНОВАНО; COMPLETED = ВИКОНАНО."
-    note for FieldWork "Створюється зі статусом PLANNED; complete() перевіряє поле, непорожній сезон, операцію та її належність полю, і змінює стан на COMPLETED лише після успішної перевірки."
+    AgrofarmWebServer <|.. JavalinAgrofarmWebServer
+    AgrofarmController --> Field : викликає модель
+    AgrofarmController --> AgrofarmWebView : готує відповідь
+    AgrofarmWebView ..> OperationResult : перетворює
+    WebPage --> AgrofarmWebServer : HTTP/JSON
+    JavalinAgrofarmWebServer --> AgrofarmController : маршрути
+    AgrofarmWebModule ..> AgrofarmWebServer : зв'язує реалізацію
+    DatabaseModule ..> TechOperationStore : зв'язує реалізацію
+    FieldIdentityModule ..> Field : задає F-01

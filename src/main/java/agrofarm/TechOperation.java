@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public class TechOperation {
     private final String operationId;
-    private final String operationType;
+    private String operationType;
     private String status;
     private Field owner;
 
@@ -33,6 +33,13 @@ public class TechOperation {
         return operationType;
     }
 
+    void changeType(String operationType) {
+        if (operationType == null || operationType.isBlank()) {
+            throw new IllegalArgumentException("Тип операції не може бути порожнім.");
+        }
+        this.operationType = operationType;
+    }
+
     public String getOperationId() {
         return operationId;
     }
@@ -50,5 +57,9 @@ public class TechOperation {
 
     boolean belongsTo(Field field) {
         return owner == field;
+    }
+
+    boolean canBeAssignedTo(Field field) {
+        return owner == null || owner == field;
     }
 }

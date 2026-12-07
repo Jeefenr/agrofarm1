@@ -38,6 +38,21 @@ class FieldPersistenceTest {
             public List<OperationRecord> findAll() {
                 return List.of();
             }
+
+            @Override
+            public boolean add(OperationRecord record) throws SQLException {
+                return true;
+            }
+
+            @Override
+            public boolean updateType(String operationId, String operationType) throws SQLException {
+                return true;
+            }
+
+            @Override
+            public boolean delete(String operationId) throws SQLException {
+                return true;
+            }
         };
         Field field = createField(failingStore);
         TechOperation operation = new TechOperation("OP-1", "оранка");
@@ -78,6 +93,32 @@ class FieldPersistenceTest {
         @Override
         public List<OperationRecord> findAll() {
             return List.copyOf(records);
+        }
+
+        @Override
+        public boolean add(OperationRecord record) {
+            if (records.stream().anyMatch(existing -> existing.operationId().equals(record.operationId()))) {
+                return false;
+            }
+            records.add(record);
+            return true;
+        }
+
+        @Override
+        public boolean updateType(String operationId, String operationType) {
+            for (int i = 0; i < records.size(); i++) {
+                OperationRecord record = records.get(i);
+                if (record.operationId().equals(operationId)) {
+                    records.set(i, new OperationRecord(operationId, operationType, record.status(), record.fieldId()));
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
+        public boolean delete(String operationId) {
+            return records.removeIf(record -> record.operationId().equals(operationId));
         }
     }
 }

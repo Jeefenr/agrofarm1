@@ -70,6 +70,113 @@ public class Field {
                 operation.getStatus(), fieldId));
     }
 
+    public OperationResult readOperations() {
+        try {
+            List<OperationRecord> records = operationStore.findAll();
+            operations.clear();
+            for (OperationRecord record : records) {
+                if (fieldId.equals(record.fieldId())) {
+                    TechOperation operation = new TechOperation(record.operationId(), record.operationType());
+                    operation.assignTo(this);
+                    operations.add(operation);
+                }
+            }
+            return OperationResult.readSuccess(records);
+        } catch (SQLException e) {
+            return OperationResult.failure(OperationResult.Failure.STORAGE,
+                    "Не вдалося прочитати технічні операції зі сховища.");
+        }
+    }
+
+    public OperationResult createOperation(TechOperation operation) {
+        if (operation == null) {
+            return OperationResult.failure(OperationResult.Failure.INVALID_DATA, "Технічну операцію не задано.");
+        }
+        if (!operation.canBeAssignedTo(this)) {
+            return OperationResult.failure(OperationResult.Failure.CONFLICT,
+                    "Технічна операція вже належить іншому полю.");
+        }
+        OperationRecord record = new OperationRecord(operation.getOperationId(), operation.getOperationType(),
+                "NOT_PLANNED", fieldId);
+        try {
+            if (!operationStore.add(record)) {
+                return OperationResult.failure(OperationResult.Failure.CONFLICT,
+                        "Технічну операцію з таким ідентифікатором уже додано.");
+            }
+            operation.assignTo(this);
+            operations.removeIf(existing -> existing.getOperationId().equals(operation.getOperationId()));
+            operations.add(operation);
+            return OperationResult.success("Технічну операцію додано.");
+        } catch (SQLException e) {
+            return OperationResult.failure(OperationResult.Failure.STORAGE,
+                    "Не вдалося додати технічну операцію до сховища.");
+        }
+    }
+
+    public OperationResult updateOperation(String operationId, TechOperation updatedOperation) {
+        if (operationId == null || operationId.isBlank() || updatedOperation == null) {
+            return OperationResult.failure(OperationResult.Failure.INVALID_DATA,
+                    "Потрібно вказати ідентифікатор і тип технічної операції.");
+        }
+        if (!operationId.equals(updatedOperation.getOperationId())) {
+            return OperationResult.failure(OperationResult.Failure.CONFLICT,
+                    "Ідентифікатор технічної операції змінювати заборонено.");
+        }
+
+        try {
+            OperationRecord existing = findOwnedRecord(operationId);
+            if (existing == null) {
+                return OperationResult.failure(OperationResult.Failure.NOT_FOUND, "Технічну операцію не знайдено.");
+            }
+            if (!operationStore.updateType(operationId, updatedOperation.getOperationType())) {
+                return OperationResult.failure(OperationResult.Failure.NOT_FOUND, "Технічну операцію не знайдено.");
+            }
+            TechOperation operation = findCachedOperation(operationId);
+            if (operation == null) {
+                operation = new TechOperation(operationId, updatedOperation.getOperationType());
+                operation.assignTo(this);
+                operations.add(operation);
+            } else {
+                operation.changeType(updatedOperation.getOperationType());
+            }
+            return OperationResult.success("Тип технічної операції змінено.");
+        } catch (SQLException e) {
+            return OperationResult.failure(OperationResult.Failure.STORAGE,
+                    "Не вдалося змінити технічну операцію у сховищі.");
+        }
+    }
+
+    public OperationResult deleteOperation(String operationId) {
+        if (operationId == null || operationId.isBlank()) {
+            return OperationResult.failure(OperationResult.Failure.INVALID_DATA,
+                    "Ідентифікатор технічної операції не може бути порожнім.");
+        }
+        try {
+            if (findOwnedRecord(operationId) == null || !operationStore.delete(operationId)) {
+                return OperationResult.failure(OperationResult.Failure.NOT_FOUND, "Технічну операцію не знайдено.");
+            }
+            operations.removeIf(operation -> operation.getOperationId().equals(operationId));
+            return OperationResult.success("Технічну операцію видалено.");
+        } catch (SQLException e) {
+            return OperationResult.failure(OperationResult.Failure.STORAGE,
+                    "Не вдалося видалити технічну операцію зі сховища.");
+        }
+    }
+
+    private OperationRecord findOwnedRecord(String operationId) throws SQLException {
+        return operationStore.findAll().stream()
+                .filter(record -> record.operationId().equals(operationId) && record.fieldId().equals(fieldId))
+                .findFirst()
+                .orElse(null);
+    }
+
+    private TechOperation findCachedOperation(String operationId) {
+        return operations.stream()
+                .filter(operation -> operation.getOperationId().equals(operationId))
+                .findFirst()
+                .orElse(null);
+    }
+
     public boolean recordHarvest(String receiptId, String season, double quantity) {
         return recordHarvest(receiptId, season, quantity, null);
     }
