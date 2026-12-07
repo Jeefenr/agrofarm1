@@ -89,6 +89,8 @@
 - [ ] T039 [P] [US2] Додати окремі тести кожного обов'язкового поля `OperationRecord` у `tests/domain/test_operation_record.py`
 - [ ] T040 [P] [US2] Додати тести успіху, категорії відмови й відсутності HTTP-коду в `OperationResult` у `tests/domain/test_operation_result.py`
 - [ ] T041 [P] [US2] Додати тестові класи контролера й вигляду у `tests/controller/test_agrofarm_controller.py` і `tests/view/test_agrofarm_web_view.py`
+- [ ] T070 [P] [US2] Додати тестові сценарії `TechOperation` для обов'язкових ID і типу, початкового статусу та незмінності стану після відмови у `tests/domain/test_tech_operation.py`
+- [ ] T071 [P] [US2] Додати тестові сценарії `FieldIdentityModule` для порожніх ID і назви поля у `tests/config/test_field_identity_module.py`
 
 ### Implementation for User Story 2
 
@@ -104,7 +106,7 @@
 - [ ] T051 [US2] Заборонити повтор того самої комбінації сезону й кількості врожаю незалежно від ID квитанції у `src/agrofarm/domain/field.py`
 - [ ] T052 [US2] Реалізувати в `TechOperation.changeType` правило непорожнього типу і збереження попереднього типу після відмови у `src/agrofarm/domain/tech_operation.py`
 - [ ] T053 [US2] Заборонити додавання до `Field` відсутньої операції або операції з іншим власником у `src/agrofarm/domain/field.py`
-- [ ] T054 [US2] Реалізувати перевірку ID і збіг ID шляху з ID тіла тільки в контролері/вигляді, без предметних правил у FastAPI-адаптері у `src/agrofarm/controller/agrofarm_controller.py`
+- [ ] T054 [US2] Реалізувати перевірку ID і збіг ID шляху з ID тіла тільки в контролері; вигляд лише перетворює `OperationResult` на HTTP-відповідь без предметних правил у `src/agrofarm/controller/agrofarm_controller.py` і `src/agrofarm/view/agrofarm_web_view.py`
 
 **Checkpoint**: All User Stories 1 and 2 should be independently functional.
 
@@ -123,6 +125,7 @@
 - [ ] T057 [P] [US3] Додати тест композиції `AgrofarmWebModule` і явного зв'язування у `tests/infrastructure/test_composition.py`
 - [ ] T058 [P] [US3] Додати тест запуску `DemoMain` із підставною конфігурацією без реального порту або БД у `tests/test_demo_main.py`
 - [ ] T059 [P] [US3] Додати тести незмінності статичних файлів щодо Java-оригіналів у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [ ] T072 [P] [US3] Додати тестову перевірку абстракції `AgrofarmWebServer` із підставною конфігурацією без реального мережевого порту у `tests/infrastructure/test_agrofarm_web_server.py`
 
 ### Implementation for User Story 3
 

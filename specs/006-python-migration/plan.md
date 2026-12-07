@@ -1,6 +1,6 @@
 # Implementation Plan: Перенесення AgroFarm на Python
 
-**Branch**: `006-python-migration` | **Date**: 2026-12-07 | **Spec**: [spec.md](spec.md)
+**Branch**: `individual` | **Date**: 2026-12-07 | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `/specs/006-python-migration/spec.md`
 
