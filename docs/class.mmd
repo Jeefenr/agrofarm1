@@ -1,45 +1,45 @@
 classDiagram
     namespace domain {
         class Field {
-            -String fieldId
-            -String name
+            -str field_id
+            -str name
             -TechOperationStore operationStore
-            -List~TechOperation~ operations
-            +OperationResult readOperations()
-            +OperationResult createOperation(TechOperation operation)
-            +OperationResult updateOperation(String operationId, TechOperation operation)
-            +OperationResult deleteOperation(String operationId)
+            -list~TechOperation~ operations
+            +OperationResult read_operations()
+            +OperationResult create_operation(TechOperation operation)
+            +OperationResult update_operation(str operation_id, TechOperation operation)
+            +OperationResult delete_operation(str operation_id)
         }
         class TechOperation {
-            -String operationId
-            -String operationType
-            -String status
+            -str operation_id
+            -str operation_type
+            -str status
             -Field owner
-            +String getOperationId()
-            +String getOperationType()
-            +String getStatus()
-            ~void changeType(String operationType)
+            +str get_operation_id()
+            +str get_operation_type()
+            +str get_status()
+            ~void change_type(str operation_type)
         }
         class OperationRecord {
             <<record>>
-            +String operationId
-            +String operationType
-            +String status
-            +String fieldId
+            +str operation_id
+            +str operation_type
+            +str status
+            +str field_id
         }
         class OperationResult {
             <<record>>
-            +boolean success
+            +bool success
             +Failure failure
-            +String message
-            +List~OperationRecord~ operations
+            +str message
+            +tuple~OperationRecord~ operations
         }
         class TechOperationStore {
             <<Protocol>>
-            +read() List~OperationRecord~
-            +create(OperationRecord) boolean
-            +update(String operationId, String operationType) boolean
-            +delete(String operationId) boolean
+            +read() list~OperationRecord~
+            +create(OperationRecord) bool
+            +update(str operation_id, str operation_type) bool
+            +delete(str operation_id) bool
         }
     }
 
@@ -64,10 +64,10 @@ classDiagram
         class AgrofarmController {
             -Field field
             -AgrofarmWebView view
-            +WebResponse readOperations()
-            +WebResponse createOperation(String operationId, String operationType)
-            +WebResponse updateOperation(String pathId, String operationId, String operationType)
-            +WebResponse deleteOperation(String operationId)
+            +WebResponse read_operations()
+            +WebResponse create_operation(str operation_id, str operation_type)
+            +WebResponse update_operation(str path_id, str operation_id, str operation_type)
+            +WebResponse delete_operation(str operation_id)
         }
     }
 
@@ -83,9 +83,9 @@ classDiagram
         class SQLiteTechOperationStore {
             -sqlite3.Connection connection
             +create(OperationRecord) boolean
-            +read() List~OperationRecord~
-            +update(String operationId, String operationType) boolean
-            +boolean delete(String operationId)
+            +read() list~OperationRecord~
+            +update(str operation_id, str operation_type) bool
+            +bool delete(str operation_id)
         }
         class AgrofarmWebModule
         class DatabaseModule

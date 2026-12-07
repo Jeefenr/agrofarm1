@@ -262,3 +262,12 @@ Task: "src/agrofarm/domain/weather_service.py"
 - SQLite tests must use separate temporary database files and remove them after completion.
 - Java source and static resources remain immutable in `legacy-java/`.
 - Commit after each task or logical group.
+
+## Phase 6: Convergence
+
+- [x] T073 Додати повний набір тестів для домену, сховища SQLite, контролера, вигляду, композиції та запуску per FR-009, FR-010, SC-004 та SC-005 (partial)
+- [x] T074 Актуалізувати кореневий README до фактичної Python/FastAPI/uv/pytest реалізації та усунути застарілі Javalin, Jackson, Guice і Maven-команди per FR-013 та SC-007 (contradicts)
+- [x] T075 Узгодити текстові UML-діаграми docs/class.mmd, docs/component.puml та docs/sequence.mmd з фактичними Python-класами, маршрутами та FastAPI-поведінкою per FR-014 та SC-007 (partial)
+- [x] T076 Додати Python-тести для кожного класу та кожного рядка таблиці поведінки, що наразі не має окремого покриття per FR-012 та SC-001 (partial)
+- [x] T077 Додати повні HTTP-тести усіх CRUD-маршрутів для успіху й відмов 400/404/409/503 з перевіркою незмінності даних per US1/AC4, FR-007 та SC-003 (partial)
+- [x] T078 Виправити життєвий цикл JavalinAgrofarmWebServer так, щоб start і stop зберігали та зупиняли фактичний uvicorn-сервер per plan: FastAPI adapter та FR-011 (partial)

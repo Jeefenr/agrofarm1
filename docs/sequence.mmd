@@ -19,10 +19,10 @@ sequenceDiagram
 
     User->>Page: відкриває портал
     Page->>Server: GET /api/agrofarm
-    Server->>Controller: readOperations()
-    Controller->>Field: readOperations()
-    Field->>Store: findAll()
-    Store->>SQLiteStore: findAll()
+    Server->>Controller: read_operations()
+    Controller->>Field: read_operations()
+    Field->>Store: read()
+    Store->>SQLiteStore: read()
     SQLiteStore->>DB: SELECT технічні операції
     DB-->>SQLiteStore: записи або порожній список
     SQLiteStore-->>Store: OperationRecord[]
@@ -36,9 +36,9 @@ sequenceDiagram
 
     User->>Page: надсилає форму додавання
     Page->>Server: POST /api/agrofarm (JSON)
-    Server->>Controller: createOperation(id, type)
-    Controller->>Field: createOperation(TechOperation)
-    Field->>Store: add(OperationRecord)
+    Server->>Controller: create_operation(id, type)
+    Controller->>Field: create_operation(TechOperation)
+    Field->>Store: create(OperationRecord)
     Store->>SQLiteStore: INSERT без перезапису
     SQLiteStore->>DB: INSERT
     DB-->>SQLiteStore: додано або ID вже зайнятий
@@ -52,8 +52,8 @@ sequenceDiagram
 
     User->>Page: змінює тип або видаляє операцію
     Page->>Server: PUT /api/agrofarm/{id} або DELETE /api/agrofarm/{id}
-    Server->>Controller: updateOperation(...) або deleteOperation(id)
-    Controller->>Field: updateOperation(...) або deleteOperation(id)
+    Server->>Controller: update_operation(...) або delete_operation(id)
+    Controller->>Field: update_operation(...) або delete_operation(id)
     Field->>Store: знайти запис і змінити лише тип / видалити
     Store->>SQLiteStore: UPDATE operation_type або DELETE
     SQLiteStore->>DB: параметризований SQL

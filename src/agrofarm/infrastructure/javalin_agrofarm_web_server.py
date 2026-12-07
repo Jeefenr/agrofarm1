@@ -32,9 +32,9 @@ class JavalinAgrofarmWebServer(AgrofarmWebServer):
         self._bind_routes(controller)
         static_dir = Path(__file__).resolve().parents[1] / "static"
         self.app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
-        Config(app=self.app, host="0.0.0.0", port=port)
-        import uvicorn
-        uvicorn.run(self.app, host="0.0.0.0", port=port)
+        config = Config(app=self.app, host="0.0.0.0", port=port)
+        self._uvicorn_server = Server(config=config)
+        self._uvicorn_server.run()
 
     def stop(self) -> None:
         if self._uvicorn_server is not None:
