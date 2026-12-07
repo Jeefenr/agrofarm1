@@ -10,11 +10,11 @@
 
 **Purpose**: Preserve the Java baseline and initialize the Python project.
 
-- [ ] T001 Перемістити наявні каталоги `src/` і файл `pom.xml` у `legacy-java/` без змін їхнього вмісту у `legacy-java/`
-- [ ] T002 Створити `pyproject.toml` із Python 3.14.2, FastAPI 0.165.2, Uvicorn 0.56.0, Pydantic 2.14.4, pytest 9.2.0 і HTTPX 0.29.0 для керування проєктом через `uv`
-- [ ] T003 Створити структуру пакетів і тестів за планом у `src/agrofarm/` та `tests/`
-- [ ] T004 Додати виключення каталогу `data/` у кореневий `.gitignore`
-- [ ] T005 Побайтно скопіювати `legacy-java/src/main/resources/public/index.html`, `script.js` і `style.css` у `src/agrofarm/static/`
+- [x] T001 Перемістити наявні каталоги `src/` і файл `pom.xml` у `legacy-java/` без змін їхнього вмісту у `legacy-java/`
+- [x] T002 Створити `pyproject.toml` із Python 3.14.2, FastAPI 0.165.2, Uvicorn 0.56.0, Pydantic 2.14.4, pytest 9.2.0 і HTTPX 0.29.0 для керування проєктом через `uv`
+- [x] T003 Створити структуру пакетів і тестів за планом у `src/agrofarm/` та `tests/`
+- [x] T004 Додати виключення каталогу `data/` у кореневий `.gitignore`
+- [x] T005 Побайтно скопіювати `legacy-java/src/main/resources/public/index.html`, `script.js` і `style.css` у `src/agrofarm/static/`
 
 ---
 
@@ -24,16 +24,16 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 Реалізувати протокол `TechOperationStore` із методами `read`, `create`, `update` і `delete` у `src/agrofarm/domain/tech_operation_store.py`
-- [ ] T007 Реалізувати незмінне представлення `OperationRecord` з обов'язковими непорожніми полями `operation_id`, `operation_type`, `status` і `field_id` у `src/agrofarm/domain/operation_record.py`
-- [ ] T008 Реалізувати категоризований `OperationResult` без HTTP-коду з полями успіху, категорії відмови, українського повідомлення та успішних записів у `src/agrofarm/domain/operation_result.py`
-- [ ] T009 Реалізувати сутність `TechOperation` із непорожніми `operation_id` і `operation_type`, початковим статусом `NOT_PLANNED` і одним власником поля у `src/agrofarm/domain/tech_operation.py`
-- [ ] T010 Реалізувати `Field` із непорожніми `field_id` і `name`, початковими значеннями `F-01` і `Північне поле`, колекцією операцій і впровадженим `TechOperationStore` у `src/agrofarm/domain/field.py`
-- [ ] T011 Реалізувати модуль ідентичності поля `F-01` / «Північне поле» у `src/agrofarm/config/field_identity_module.py`
-- [ ] T012 Реалізувати зв'язування сховища та композиційного кореня у `src/agrofarm/persistence/database_module.py` і `src/agrofarm/demo_main.py`
-- [ ] T013 Реалізувати базову абстракцію `AgrofarmWebServer` і її адаптацію до FastAPI в `src/agrofarm/infrastructure/agrofarm_web_server.py`
-- [ ] T014 Реалізувати контролер, який передає запити до моделі й передає результати вигляду без SQL і HTTP-залежностей у `src/agrofarm/controller/agrofarm_controller.py`
-- [ ] T015 Реалізувати вигляд `AgrofarmWebView`, вкладені `WebResponse` і `Message`, який перетворює `OperationResult` на HTTP-статус і JSON-дані у `src/agrofarm/view/agrofarm_web_view.py`
+- [x] T006 Реалізувати протокол `TechOperationStore` із методами `read`, `create`, `update` і `delete` у `src/agrofarm/domain/tech_operation_store.py`
+- [x] T007 Реалізувати незмінне представлення `OperationRecord` з обов'язковими непорожніми полями `operation_id`, `operation_type`, `status` і `field_id` у `src/agrofarm/domain/operation_record.py`
+- [x] T008 Реалізувати категоризований `OperationResult` без HTTP-коду з полями успіху, категорії відмови, українського повідомлення та успішних записів у `src/agrofarm/domain/operation_result.py`
+- [x] T009 Реалізувати сутність `TechOperation` із непорожніми `operation_id` і `operation_type`, початковим статусом `NOT_PLANNED` і одним власником поля у `src/agrofarm/domain/tech_operation.py`
+- [x] T010 Реалізувати `Field` із непорожніми `field_id` і `name`, початковими значеннями `F-01` і `Північне поле`, колекцією операцій і впровадженим `TechOperationStore` у `src/agrofarm/domain/field.py`
+- [x] T011 Реалізувати модуль ідентичності поля `F-01` / «Північне поле» у `src/agrofarm/config/field_identity_module.py`
+- [x] T012 Реалізувати зв'язування сховища та композиційного кореня у `src/agrofarm/persistence/database_module.py` і `src/agrofarm/demo_main.py`
+- [x] T013 Реалізувати базову абстракцію `AgrofarmWebServer` і її адаптацію до FastAPI в `src/agrofarm/infrastructure/agrofarm_web_server.py`
+- [x] T014 Реалізувати контролер, який передає запити до моделі й передає результати вигляду без SQL і HTTP-залежностей у `src/agrofarm/controller/agrofarm_controller.py`
+- [x] T015 Реалізувати вигляд `AgrofarmWebView`, вкладені `WebResponse` і `Message`, який перетворює `OperationResult` на HTTP-статус і JSON-дані у `src/agrofarm/view/agrofarm_web_view.py`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel.
 
@@ -47,23 +47,23 @@
 
 ### Tests for User Story 1
 
-- [ ] T016 [P] [US1] Додати успішні й відмовні HTTP-тести для `GET /api/agrofarm`, порожньої БД і `503` у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
-- [ ] T017 [P] [US1] Додати HTTP-тести для `POST /api/agrofarm`: успіх `201`, відмови `400`/`409`/`503` у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
-- [ ] T018 [P] [US1] Додати HTTP-тести для `PUT /api/agrofarm/{id}`: успіх `200`, відмови `400`/`404`/`409`/`503` і перевірку незмінності даних у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
-- [ ] T019 [P] [US1] Додати HTTP-тести для `DELETE /api/agrofarm/{id}`: успіх `200`, відмови `400`/`404`/`503` і перевірку незмінності даних у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
-- [ ] T020 [P] [US1] Додати тести видачі `/`, `/script.js` і `/style.css` та перевірки відсутнього ресурсу у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [x] T016 [P] [US1] Додати успішні й відмовні HTTP-тести для `GET /api/agrofarm`, порожньої БД і `503` у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [x] T017 [P] [US1] Додати HTTP-тести для `POST /api/agrofarm`: успіх `201`, відмови `400`/`409`/`503` у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [x] T018 [P] [US1] Додати HTTP-тести для `PUT /api/agrofarm/{id}`: успіх `200`, відмови `400`/`404`/`409`/`503` і перевірку незмінності даних у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [x] T019 [P] [US1] Додати HTTP-тести для `DELETE /api/agrofarm/{id}`: успіх `200`, відмови `400`/`404`/`503` і перевірку незмінності даних у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [x] T020 [P] [US1] Додати тести видачі `/`, `/script.js` і `/style.css` та перевірки відсутнього ресурсу у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
 
 ### Implementation for User Story 1
 
-- [ ] T021 [P] [US1] Реалізувати клас `SQLiteTechOperationStore` із таблицею `tech_operations(operation_id PRIMARY KEY, operation_type, status, field_id)`, параметризованим CRUD і читанням за `operation_id` у `src/agrofarm/persistence/sqlite_tech_operation_store.py`
-- [ ] T022 [P] [US1] Реалізувати створення каталогу `data/`, окремого тестового SQLite-файлу та першої порожньої БД у `src/agrofarm/persistence/database_module.py`
-- [ ] T023 [US1] Реалізувати методи CRUD `Field.createOperation`, `updateOperation` і `deleteOperation` із відмовами для порожніх або чужих даних у `src/agrofarm/domain/field.py`
-- [ ] T024 [US1] Реалізувати FastAPI-маршрути та вкладені `OperationRequest` і `ErrorMessage` у `src/agrofarm/infrastructure/javalin_agrofarm_web_server.py`
-- [ ] T025 [US1] Додати StaticFiles для `src/agrofarm/static/` і оголосити маршрути `/api/agrofarm` до mount статичного каталогу у `src/agrofarm/infrastructure/javalin_agrofarm_web_server.py`
-- [ ] T026 [US1] Зберегти зовнішні ключі `operationId`, `operationType`, `status`, `fieldId` і `message` та наявні українські повідомлення в `src/agrofarm/infrastructure/javalin_agrofarm_web_server.py` і `src/agrofarm/view/agrofarm_web_view.py`
-- [ ] T027 [US1] Змінити `DemoMain` для створення/міграції БД, явного зв'язування залежностей і запуску сервера на порту 8080 у `src/agrofarm/demo_main.py`
-- [ ] T028 [US1] Реалізувати міграцію `target/agrofarm.db` до `data/agrofarm.db` лише якщо destination відсутній і зберегти наявний destination без змін у `src/agrofarm/persistence/database_module.py`
-- [ ] T029 [US1] Реалізувати ручну перевірку вебінтерфейсу для читацьких і CRUD-сценаріїв у `specs/006-python-migration/quickstart.md`
+- [x] T021 [P] [US1] Реалізувати клас `SQLiteTechOperationStore` із таблицею `tech_operations(operation_id PRIMARY KEY, operation_type, status, field_id)`, параметризованим CRUD і читанням за `operation_id` у `src/agrofarm/persistence/sqlite_tech_operation_store.py`
+- [x] T022 [P] [US1] Реалізувати створення каталогу `data/`, окремого тестового SQLite-файлу та першої порожньої БД у `src/agrofarm/persistence/database_module.py`
+- [x] T023 [US1] Реалізувати методи CRUD `Field.createOperation`, `updateOperation` і `deleteOperation` із відмовами для порожніх або чужих даних у `src/agrofarm/domain/field.py`
+- [x] T024 [US1] Реалізувати FastAPI-маршрути та вкладені `OperationRequest` і `ErrorMessage` у `src/agrofarm/infrastructure/javalin_agrofarm_web_server.py`
+- [x] T025 [US1] Додати StaticFiles для `src/agrofarm/static/` і оголосити маршрути `/api/agrofarm` до mount статичного каталогу у `src/agrofarm/infrastructure/javalin_agrofarm_web_server.py`
+- [x] T026 [US1] Зберегти зовнішні ключі `operationId`, `operationType`, `status`, `fieldId` і `message` та наявні українські повідомлення в `src/agrofarm/infrastructure/javalin_agrofarm_web_server.py` і `src/agrofarm/view/agrofarm_web_view.py`
+- [x] T027 [US1] Змінити `DemoMain` для створення/міграції БД, явного зв'язування залежностей і запуску сервера на порту 8080 у `src/agrofarm/demo_main.py`
+- [x] T028 [US1] Реалізувати міграцію `target/agrofarm.db` до `data/agrofarm.db` лише якщо destination відсутній і зберегти наявний destination без змін у `src/agrofarm/persistence/database_module.py`
+- [x] T029 [US1] Реалізувати ручну перевірку вебінтерфейсу для читацьких і CRUD-сценаріїв у `specs/006-python-migration/quickstart.md`
 
 **Checkpoint**: User Story 1 should be fully functional and testable independently.
 
@@ -77,36 +77,36 @@
 
 ### Tests for User Story 2
 
-- [ ] T030 [P] [US2] Додати тести для спільних даних і вибору сезону `FarmParticipant` у `tests/domain/test_farm_participant.py`
-- [ ] T031 [P] [US2] Додати тести плану культури й аналізу врожайності `Agronomist` у `tests/domain/test_agronomist.py`
-- [ ] T032 [P] [US2] Додати тести планування й фіксації польової роботи з переданим `WeatherService` у `tests/domain/test_operator.py`
-- [ ] T033 [P] [US2] Додати тести перевірки й обліку врожаю `Storekeeper` у `tests/domain/test_storekeeper.py`
-- [ ] T034 [P] [US2] Додати тест `Field` із fake `TechOperationStore` без створення SQLite у `tests/domain/test_field.py`
-- [ ] T035 [P] [US2] Додати тести незмінності стану для допуску й відмови `FieldWork.complete` у `tests/domain/test_field_work.py`
-- [ ] T036 [P] [US2] Додати тести аналізу існуючих сезонних даних і відсутності нульової урожайності у `tests/domain/test_crop_yield_analysis.py`
-- [ ] T037 [P] [US2] Додати тести необов'язкового модельованого прогнозу `WeatherService` у `tests/domain/test_weather_service.py`
-- [ ] T038 [P] [US2] Додати тести контракту `IWorkPlan` у `tests/domain/test_work_plan.py`
-- [ ] T039 [P] [US2] Додати окремі тести кожного обов'язкового поля `OperationRecord` у `tests/domain/test_operation_record.py`
-- [ ] T040 [P] [US2] Додати тести успіху, категорії відмови й відсутності HTTP-коду в `OperationResult` у `tests/domain/test_operation_result.py`
-- [ ] T041 [P] [US2] Додати тестові класи контролера й вигляду у `tests/controller/test_agrofarm_controller.py` і `tests/view/test_agrofarm_web_view.py`
-- [ ] T070 [P] [US2] Додати тестові сценарії `TechOperation` для обов'язкових ID і типу, початкового статусу та незмінності стану після відмови у `tests/domain/test_tech_operation.py`
-- [ ] T071 [P] [US2] Додати тестові сценарії `FieldIdentityModule` для порожніх ID і назви поля у `tests/config/test_field_identity_module.py`
+- [x] T030 [P] [US2] Додати тести для спільних даних і вибору сезону `FarmParticipant` у `tests/domain/test_farm_participant.py`
+- [x] T031 [P] [US2] Додати тести плану культури й аналізу врожайності `Agronomist` у `tests/domain/test_agronomist.py`
+- [x] T032 [P] [US2] Додати тести планування й фіксації польової роботи з переданим `WeatherService` у `tests/domain/test_operator.py`
+- [x] T033 [P] [US2] Додати тести перевірки й обліку врожаю `Storekeeper` у `tests/domain/test_storekeeper.py`
+- [x] T034 [P] [US2] Додати тест `Field` із fake `TechOperationStore` без створення SQLite у `tests/domain/test_field.py`
+- [x] T035 [P] [US2] Додати тести незмінності стану для допуску й відмови `FieldWork.complete` у `tests/domain/test_field_work.py`
+- [x] T036 [P] [US2] Додати тести аналізу існуючих сезонних даних і відсутності нульової урожайності у `tests/domain/test_crop_yield_analysis.py`
+- [x] T037 [P] [US2] Додати тести необов'язкового модельованого прогнозу `WeatherService` у `tests/domain/test_weather_service.py`
+- [x] T038 [P] [US2] Додати тести контракту `IWorkPlan` у `tests/domain/test_work_plan.py`
+- [x] T039 [P] [US2] Додати окремі тести кожного обов'язкового поля `OperationRecord` у `tests/domain/test_operation_record.py`
+- [x] T040 [P] [US2] Додати тести успіху, категорії відмови й відсутності HTTP-коду в `OperationResult` у `tests/domain/test_operation_result.py`
+- [x] T041 [P] [US2] Додати тестові класи контролера й вигляду у `tests/controller/test_agrofarm_controller.py` і `tests/view/test_agrofarm_web_view.py`
+- [x] T070 [P] [US2] Додати тестові сценарії `TechOperation` для обов'язкових ID і типу, початкового статусу та незмінності стану після відмови у `tests/domain/test_tech_operation.py`
+- [x] T071 [P] [US2] Додати тестові сценарії `FieldIdentityModule` для порожніх ID і назви поля у `tests/config/test_field_identity_module.py`
 
 ### Implementation for User Story 2
 
-- [ ] T042 [P] [US2] Перенести спільні дані учасника і вибір сезону у `src/agrofarm/domain/farm_participant.py`, клас `FarmParticipant`
-- [ ] T043 [P] [US2] Перенести план культури й аналіз врожайності у `src/agrofarm/domain/agronomist.py` і `src/agrofarm/domain/crop_yield_analysis.py`
-- [ ] T044 [P] [US2] Перенести планування польової роботи та передавання сервісу погоди у `src/agrofarm/domain/operator.py`
-- [ ] T045 [P] [US2] Перенести перевірку й облік надходження врожаю у `src/agrofarm/domain/storekeeper.py`
-- [ ] T046 [P] [US2] Перенести стани й повідомлення польової роботи у `src/agrofarm/domain/field_work.py`, класи `FieldWork` і `FieldWorkStatus`
-- [ ] T047 [P] [US2] Перенести необов'язковий модельований прогноз без зовнішнього запиту у `src/agrofarm/domain/weather_service.py`
-- [ ] T048 [P] [US2] Перенести контракт вибору сезону у `src/agrofarm/domain/i_work_plan.py`
-- [ ] T049 [US2] Реалізувати в `Field.assignCropPlan` вимогу наявності сезону й культури і збереження попереднього плану після відмови у `src/agrofarm/domain/field.py`
-- [ ] T050 [US2] Реалізувати в `Field.validateHarvest` вимогу до поля, непорожнього сезону, непорожнього ID квитанції, скінченного й додатного врожаю, унікального ID і незмінного стану після відмови у `src/agrofarm/domain/field.py`
-- [ ] T051 [US2] Заборонити повтор того самої комбінації сезону й кількості врожаю незалежно від ID квитанції у `src/agrofarm/domain/field.py`
-- [ ] T052 [US2] Реалізувати в `TechOperation.changeType` правило непорожнього типу і збереження попереднього типу після відмови у `src/agrofarm/domain/tech_operation.py`
-- [ ] T053 [US2] Заборонити додавання до `Field` відсутньої операції або операції з іншим власником у `src/agrofarm/domain/field.py`
-- [ ] T054 [US2] Реалізувати перевірку ID і збіг ID шляху з ID тіла тільки в контролері; вигляд лише перетворює `OperationResult` на HTTP-відповідь без предметних правил у `src/agrofarm/controller/agrofarm_controller.py` і `src/agrofarm/view/agrofarm_web_view.py`
+- [x] T042 [P] [US2] Перенести спільні дані учасника і вибір сезону у `src/agrofarm/domain/farm_participant.py`, клас `FarmParticipant`
+- [x] T043 [P] [US2] Перенести план культури й аналіз врожайності у `src/agrofarm/domain/agronomist.py` і `src/agrofarm/domain/crop_yield_analysis.py`
+- [x] T044 [P] [US2] Перенести планування польової роботи та передавання сервісу погоди у `src/agrofarm/domain/operator.py`
+- [x] T045 [P] [US2] Перенести перевірку й облік надходження врожаю у `src/agrofarm/domain/storekeeper.py`
+- [x] T046 [P] [US2] Перенести стани й повідомлення польової роботи у `src/agrofarm/domain/field_work.py`, класи `FieldWork` і `FieldWorkStatus`
+- [x] T047 [P] [US2] Перенести необов'язковий модельований прогноз без зовнішнього запиту у `src/agrofarm/domain/weather_service.py`
+- [x] T048 [P] [US2] Перенести контракт вибору сезону у `src/agrofarm/domain/i_work_plan.py`
+- [x] T049 [US2] Реалізувати в `Field.assignCropPlan` вимогу наявності сезону й культури і збереження попереднього плану після відмови у `src/agrofarm/domain/field.py`
+- [x] T050 [US2] Реалізувати в `Field.validateHarvest` вимогу до поля, непорожнього сезону, непорожнього ID квитанції, скінченного й додатного врожаю, унікального ID і незмінного стану після відмови у `src/agrofarm/domain/field.py`
+- [x] T051 [US2] Заборонити повтор того самої комбінації сезону й кількості врожаю незалежно від ID квитанції у `src/agrofarm/domain/field.py`
+- [x] T052 [US2] Реалізувати в `TechOperation.changeType` правило непорожнього типу і збереження попереднього типу після відмови у `src/agrofarm/domain/tech_operation.py`
+- [x] T053 [US2] Заборонити додавання до `Field` відсутньої операції або операції з іншим власником у `src/agrofarm/domain/field.py`
+- [x] T054 [US2] Реалізувати перевірку ID і збіг ID шляху з ID тіла тільки в контролері; вигляд лише перетворює `OperationResult` на HTTP-відповідь без предметних правил у `src/agrofarm/controller/agrofarm_controller.py` і `src/agrofarm/view/agrofarm_web_view.py`
 
 **Checkpoint**: All User Stories 1 and 2 should be independently functional.
 
@@ -120,19 +120,19 @@
 
 ### Tests for User Story 3
 
-- [ ] T055 [P] [US3] Додати тести модуля БД і міграції з тимчасовим каталогом у `tests/persistence/test_database_module.py`
-- [ ] T056 [P] [US3] Додати тести SQLite CRUD і сортування за `operation_id` із окремою тимчасовою БД-на-файл для кожного тесту у `tests/persistence/test_sqlite_tech_operation_store.py`
-- [ ] T057 [P] [US3] Додати тест композиції `AgrofarmWebModule` і явного зв'язування у `tests/infrastructure/test_composition.py`
-- [ ] T058 [P] [US3] Додати тест запуску `DemoMain` із підставною конфігурацією без реального порту або БД у `tests/test_demo_main.py`
-- [ ] T059 [P] [US3] Додати тести незмінності статичних файлів щодо Java-оригіналів у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
-- [ ] T072 [P] [US3] Додати тестову перевірку абстракції `AgrofarmWebServer` із підставною конфігурацією без реального мережевого порту у `tests/infrastructure/test_agrofarm_web_server.py`
+- [x] T055 [P] [US3] Додати тести модуля БД і міграції з тимчасовим каталогом у `tests/persistence/test_database_module.py`
+- [x] T056 [P] [US3] Додати тести SQLite CRUD і сортування за `operation_id` із окремою тимчасовою БД-на-файл для кожного тесту у `tests/persistence/test_sqlite_tech_operation_store.py`
+- [x] T057 [P] [US3] Додати тест композиції `AgrofarmWebModule` і явного зв'язування у `tests/infrastructure/test_composition.py`
+- [x] T058 [P] [US3] Додати тест запуску `DemoMain` із підставною конфігурацією без реального порту або БД у `tests/test_demo_main.py`
+- [x] T059 [P] [US3] Додати тести незмінності статичних файлів щодо Java-оригіналів у `tests/infrastructure/test_javalin_agrofarm_web_server.py`
+- [x] T072 [P] [US3] Додати тестову перевірку абстракції `AgrofarmWebServer` із підставною конфігурацією без реального мережевого порту у `tests/infrastructure/test_agrofarm_web_server.py`
 
 ### Implementation for User Story 3
 
-- [ ] T060 [US3] Реалізувати `AgrofarmWebModule` із явним зв'язуванням абстракції сервера з FastAPI-реалізацією у `src/agrofarm/infrastructure/agrofarm_web_module.py`
-- [ ] T061 [US3] Додати кореневий lock-файл і конфігурацію запуску/тестів у `pyproject.toml` та `uv.lock`
-- [ ] T062 [US3] Актуалізувати кореневий `README.md` розділами встановлення `uv`, запуску `uv run python -m agrofarm.demo_main`, тестів `uv run pytest` і адреси `http://localhost:8080/`
-- [ ] T063 [US3] Додати короткий сценарій перевірки чистого середовища та ручних CRUD-перевірок у `specs/006-python-migration/quickstart.md`
+- [x] T060 [US3] Реалізувати `AgrofarmWebModule` із явним зв'язуванням абстракції сервера з FastAPI-реалізацією у `src/agrofarm/infrastructure/agrofarm_web_module.py`
+- [x] T061 [US3] Додати кореневий lock-файл і конфігурацію запуску/тестів у `pyproject.toml` та `uv.lock`
+- [x] T062 [US3] Актуалізувати кореневий `README.md` розділами встановлення `uv`, запуску `uv run python -m agrofarm.demo_main`, тестів `uv run pytest` і адреси `http://localhost:8080/`
+- [x] T063 [US3] Додати короткий сценарій перевірки чистого середовища та ручних CRUD-перевірок у `specs/006-python-migration/quickstart.md`
 
 **Checkpoint**: Full test suite should run from README commands without a preexisting production database.
 
@@ -142,12 +142,12 @@
 
 **Purpose**: Documentation, consistency, and final validation across all stories.
 
-- [ ] T064 Оновити текстові UML-діаграми фактичної Python-структури в `docs/class.mmd`, `docs/component.puml`, `docs/sequence.mmd` і `docs/state.mmd`
-- [ ] T065 Записати CRC-картки таблицею «клас — обов'язки — співвиконавці» у `docs/crc.md`
-- [ ] T066 Перевірити, що `docs/crc.xlsx` і `docs/usecase.puml` залишилися побайтно незмінними
-- [ ] T067 Перевірити побайтову відповідність трьох статичних ресурсів у `src/agrofarm/static/` до Java-оригіналів у `legacy-java/src/main/resources/public/`
-- [ ] T068 Запустити повний набір `uv run pytest` для `tests/` і усунути всі відмови в `pyproject.toml`
-- [ ] T069 Запустити сервер через `uv run python -m agrofarm.demo_main`, перевірити порт 8080 і виконати ручну перевірку за `specs/006-python-migration/quickstart.md`
+- [x] T064 Оновити текстові UML-діаграми фактичної Python-структури в `docs/class.mmd`, `docs/component.puml`, `docs/sequence.mmd` і `docs/state.mmd`
+- [x] T065 Записати CRC-картки таблицею «клас — обов'язки — співвиконавці» у `docs/crc.md`
+- [x] T066 Перевірити, що `docs/crc.xlsx` і `docs/usecase.puml` залишилися побайтно незмінними
+- [x] T067 Перевірити побайтову відповідність трьох статичних ресурсів у `src/agrofarm/static/` до Java-оригіналів у `legacy-java/src/main/resources/public/`
+- [x] T068 Запустити повний набір `uv run pytest` для `tests/` і усунути всі відмови в `pyproject.toml`
+- [x] T069 Запустити сервер через `uv run python -m agrofarm.demo_main`, перевірити порт 8080 і виконати ручну перевірку за `specs/006-python-migration/quickstart.md`
 
 ---
 

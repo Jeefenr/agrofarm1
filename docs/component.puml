@@ -25,7 +25,7 @@ package "model" {
 package "infrastructure" {
   interface AgrofarmWebServer
   node "Локальний вебсервер\nJavalinAgrofarmWebServer" as WebServer {
-    component "JavalinAgrofarmWebServer\n(Javalin + Jackson)" as JavalinAdapter
+    component "JavalinAgrofarmWebServer\n(FastAPI + Pydantic)" as JavalinAdapter
   }
   class SQLiteTechOperationStore
   class AgrofarmWebModule

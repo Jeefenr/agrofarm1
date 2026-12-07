@@ -1,5 +1,5 @@
 classDiagram
-    namespace model {
+    namespace domain {
         class Field {
             -String fieldId
             -String name
@@ -35,12 +35,11 @@ classDiagram
             +List~OperationRecord~ operations
         }
         class TechOperationStore {
-            <<interface>>
-            +void save(OperationRecord record)
-            +List~OperationRecord~ findAll()
-            +boolean add(OperationRecord record)
-            +boolean updateType(String operationId, String operationType)
-            +boolean delete(String operationId)
+            <<Protocol>>
+            +read() List~OperationRecord~
+            +create(OperationRecord) boolean
+            +update(String operationId, String operationType) boolean
+            +delete(String operationId) boolean
         }
     }
 
@@ -79,14 +78,13 @@ classDiagram
             +void stop()
         }
         class JavalinAgrofarmWebServer {
-            -ObjectMapper objectMapper
-            -Javalin app
+            -FastAPI app
         }
         class SQLiteTechOperationStore {
-            -Connection connection
-            +boolean add(OperationRecord record)
-            +List~OperationRecord~ findAll()
-            +boolean updateType(String operationId, String operationType)
+            -sqlite3.Connection connection
+            +create(OperationRecord) boolean
+            +read() List~OperationRecord~
+            +update(String operationId, String operationType) boolean
             +boolean delete(String operationId)
         }
         class AgrofarmWebModule

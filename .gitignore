@@ -16,3 +16,14 @@ Thumbs.db
 .idea/
 .env*
 
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# Local database
+data/
+

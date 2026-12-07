@@ -38,3 +38,14 @@ uv run pytest
 7. Перевірити відмови для порожніх полів, повторного ID, mismatch ID та доступності БД.
 
 Детальний контракт: [contracts/http-api.md](contracts/http-api.md). Доменна модель: [data-model.md](data-model.md).
+
+## Перевірка чистого середовища
+
+У чистому каталогі середовища виконайте:
+
+```bash
+uv sync --all-groups
+uv run pytest
+```
+
+Тести не залежать від `data/agrofarm.db`; перевірки SQLite використовують окремі тимчасові файли.
