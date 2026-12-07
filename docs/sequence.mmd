@@ -11,6 +11,9 @@ sequenceDiagram
         participant Field as Field
         participant Store as TechOperationStore
     end
+        box domain
+        participant Domain as Додаткові доменні класи
+        end
     box infrastructure
         participant Server as JavalinAgrofarmWebServer
         participant SQLiteStore as SQLiteTechOperationStore
@@ -66,3 +69,5 @@ sequenceDiagram
     Page->>Server: GET /api/agrofarm після успіху
     Server-->>Page: оновлений список
     Page-->>User: показує повідомлення й актуальні записи
+
+    Note over Domain: Agronomist, Operator, Storekeeper, FieldWork,\nCropYieldAnalysis і WeatherService перевіряють наявні доменні правила\nбез FastAPI, HTTP-кодів і SQL-запитів

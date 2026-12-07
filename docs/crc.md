@@ -13,3 +13,13 @@
 | `AgrofarmWebModule` | Зв'язує абстракцію сервера з FastAPI-реалізацією | `AgrofarmWebServer`, `JavalinAgrofarmWebServer` |
 | `DatabaseModule` | Створює каталог і БД, зберігаючи наявний destination | `SQLiteTechOperationStore` |
 | `FieldIdentityModule` | Визначає початкові ID і назву поля | `Field` |
+| `FarmParticipant` | Зберігає спільні дані учасника й вибір сезону | `Agronomist`, `Operator`, `Storekeeper` |
+| `Agronomist` | Планує сівозміну й запитує аналіз врожайності | `FarmParticipant`, `Field`, `CropYieldAnalysis` |
+| `Operator` | Планує польову роботу та передає модельований прогноз | `FarmParticipant`, `FieldWork`, `WeatherService` |
+| `Storekeeper` | Перевіряє й обліковує надходження врожаю | `FarmParticipant`, `Field` |
+| `FieldWork` | Перевіряє умови й одноразово завершує польову роботу | `Field`, `TechOperation`, `WeatherService`, `FieldWorkStatus` |
+| `FieldWorkStatus` | Фіксує стан польової роботи `PLANNED` або `COMPLETED` | `FieldWork` |
+| `CropYieldAnalysis` | Порівнює лише наявні дані врожайності за сезон | `Field` |
+| `WeatherService` | Надає необов'язковий модельований погодний контекст | `Operator`, `FieldWork` |
+| `IWorkPlan` | Визначає спільний контракт вибору сезону | `FarmParticipant` |
+| `DemoMain` | Створює сховище, композицію застосунку, друкує адресу й запускає сервер | `DatabaseModule`, `Field`, `AgrofarmController`, `AgrofarmWebModule` |

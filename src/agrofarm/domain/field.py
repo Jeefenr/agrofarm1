@@ -148,7 +148,11 @@ class Field:
             return Rejection("не вказано сезон")
         if receipt_id is None or not str(receipt_id).strip():
             return Rejection("не вказано ідентифікатор квитанції")
-        if not math.isfinite(quantity) or quantity <= 0:
+        try:
+            numeric_quantity = float(quantity)
+        except (TypeError, ValueError):
+            return Rejection("кількість має бути додатною")
+        if not math.isfinite(numeric_quantity) or numeric_quantity <= 0:
             return Rejection("кількість має бути додатною")
         if receipt_id in self.recorded_receipt_ids:
             return Rejection("ідентифікатор квитанції вже обліковано")
@@ -179,7 +183,7 @@ class Field:
     get_name = getName
 
     def _harvest_key(self, season: str, quantity: float) -> str:
-        return f"{self.field_id}\0{season}\0{quantity.hex()}"
+        return f"{self.field_id}\0{season}\0{float(quantity).hex()}"
 
 
 class Rejection:

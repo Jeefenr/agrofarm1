@@ -15,6 +15,14 @@ package "controller" {
 }
 
 package "model" {
+  class FarmParticipant
+  class Agronomist
+  class Operator
+  class Storekeeper
+  class FieldWork
+  class CropYieldAnalysis
+  class WeatherService
+  interface IWorkPlan
   class Field
   class TechOperation
   class OperationRecord
@@ -51,5 +59,15 @@ DatabaseModule ..> TechOperationStore : зв'язує сховище
 FieldIdentityModule ..> Field : налаштовує F-01
 Field ..> OperationRecord
 Field ..> OperationResult
+FarmParticipant <|-- Agronomist
+FarmParticipant <|-- Operator
+FarmParticipant <|-- Storekeeper
+Agronomist --> Field : план культури
+Operator --> FieldWork : планування
+Operator --> WeatherService : передає прогноз
+Storekeeper --> Field : облік врожаю
+FieldWork --> Field : перевіряє
+FieldWork --> TechOperation : завершує
+CropYieldAnalysis --> Field : аналізує врожай
 
 @enduml

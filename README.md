@@ -48,4 +48,4 @@ uv run python -m agrofarm.demo_main
 uv run pytest
 ```
 
-Тести охоплюють правила CRUD моделі, SQLite-записи, HTTP-маршрути та статичну сторінку. Додатковий ручний сценарій і приклади API-запитів наведені в [quickstart.md](specs/005-agrofarm-mvc-web/quickstart.md).
+Тести охоплюють правила CRUD моделі, SQLite-записи, HTTP-маршрути та статичну сторінку. Додатковий ручний сценарій і приклади API-запитів наведені в [quickstart.md](specs/006-python-migration/quickstart.md).

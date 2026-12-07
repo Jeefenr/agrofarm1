@@ -1,5 +1,22 @@
 classDiagram
     namespace domain {
+        class FarmParticipant {
+            <<abstract>>
+            -str participant_id
+            -str name
+            +select_season(str season)
+        }
+        class Agronomist
+        class Operator
+        class Storekeeper
+        class FieldWork
+        class FieldWorkStatus
+        class CropYieldAnalysis
+        class WeatherService
+        class IWorkPlan {
+            <<Protocol>>
+            +select_season(str season)
+        }
         class Field {
             -str field_id
             -str name
@@ -93,6 +110,18 @@ classDiagram
     }
 
     Field *-- TechOperation : володіє
+    FarmParticipant <|-- Agronomist
+    FarmParticipant <|-- Operator
+    FarmParticipant <|-- Storekeeper
+    Agronomist --> Field : планує культуру
+    Agronomist --> CropYieldAnalysis : запитує аналіз
+    Operator --> FieldWork : планує
+    Operator --> WeatherService : передає
+    Storekeeper --> Field : обліковує врожай
+    FieldWork --> Field : перевіряє
+    FieldWork --> TechOperation : завершує
+    FieldWork --> WeatherService : читає контекст
+    CropYieldAnalysis --> Field : читає врожай
     Field --> TechOperationStore : залежить від
     Field ..> OperationRecord : читає та зберігає
     Field ..> OperationResult : повертає
